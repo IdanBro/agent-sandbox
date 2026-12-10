@@ -12,3 +12,22 @@ def merge(intervals):
         else:
             merged.append((start, end))
     return merged
+
+
+def gaps(intervals, start, end):
+    """Return sorted free intervals inside [start, end) not covered by `intervals`."""
+    if start >= end:
+        raise ValueError(f"empty or reversed window: {(start, end)}")
+    free = []
+    cursor = start
+    for busy_start, busy_end in merge(intervals):
+        if busy_end <= cursor:
+            continue
+        if busy_start >= end:
+            break
+        if busy_start > cursor:
+            free.append((cursor, busy_start))
+        cursor = max(cursor, busy_end)
+    if cursor < end:
+        free.append((cursor, end))
+    return free
