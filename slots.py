@@ -12,3 +12,14 @@ def merge(intervals):
         else:
             merged.append((start, end))
     return merged
+
+
+def contains(intervals, minute):
+    """Return True if any interval contains minute, else False."""
+    found = False
+    for start, end in intervals:
+        if start >= end:
+            raise ValueError(f"empty or reversed interval: {(start, end)}")
+        if start <= minute < end:
+            found = True
+    return found
