@@ -1,5 +1,21 @@
 """Half-open time intervals [start, end), in integer minutes."""
 
+import re
+
+
+def parse_slot(text):
+    """Parse a time range into its start and end minutes after midnight."""
+    match = re.fullmatch(r"\s*([0-9]{2}):([0-9]{2})\s*-\s*([0-9]{2}):([0-9]{2})\s*", text)
+    if match is None:
+        raise ValueError(f"invalid slot: {text!r}")
+
+    start_hour, start_minute, end_hour, end_minute = map(int, match.groups())
+    start = start_hour * 60 + start_minute
+    end = end_hour * 60 + end_minute
+    if start_minute >= 60 or end_minute >= 60 or not 0 <= start < end <= 1440:
+        raise ValueError(f"invalid slot: {text!r}")
+    return start, end
+
 
 def merge(intervals):
     """Return sorted, non-overlapping intervals. Touching intervals are joined."""
