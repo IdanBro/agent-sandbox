@@ -40,7 +40,7 @@ class GapsTest(unittest.TestCase):
             gaps([], 6, 5)
 
     def test_invalid_busy_even_outside_window(self):
-        for bad in [(3, 3), (4, 2)]:
+        for bad in [(3, 3), (4, 2), (20, 15), (-5, -5), (-2, -8)]:
             with self.assertRaises(ValueError):
                 gaps([(20, 30), bad], 0, 10)
 

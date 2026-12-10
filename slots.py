@@ -20,7 +20,7 @@ def gaps(intervals, start, end):
         raise ValueError(f"empty or reversed window: {(start, end)}")
     free = []
     cursor = start
-    for busy_start, busy_end in merge(b for b in intervals if b[1] > start and b[0] < end):
+    for busy_start, busy_end in merge(intervals):
         if busy_end <= cursor:
             continue
         if busy_start >= end:
