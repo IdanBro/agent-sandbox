@@ -12,3 +12,8 @@ def merge(intervals):
         else:
             merged.append((start, end))
     return merged
+
+
+def total(intervals):
+    """Return the number of minutes covered by at least one interval."""
+    return sum(end - start for start, end in merge(intervals))
