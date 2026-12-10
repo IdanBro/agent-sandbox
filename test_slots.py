@@ -13,6 +13,14 @@ class ParseSlotTest(unittest.TestCase):
     def test_allows_full_day(self):
         self.assertEqual(parse_slot("00:00-24:00"), (0, 1440))
 
+    def test_rejects_empty_interval_at_midnight(self):
+        with self.assertRaises(ValueError):
+            parse_slot("00:00-00:00")
+
+    def test_rejects_reversed_interval_ending_at_midnight(self):
+        with self.assertRaises(ValueError):
+            parse_slot("09:00-00:00")
+
     def test_rejects_invalid_text(self):
         for text in (
             "", "09:30", "09:30–10:00", "09: 30-10:00", "09:30-10:00 extra",

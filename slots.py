@@ -12,8 +12,6 @@ def parse_slot(text):
     start_hour, start_minute, end_hour, end_minute = map(int, match.groups())
     start = start_hour * 60 + start_minute
     end = end_hour * 60 + end_minute
-    if end == 0:
-        end = 1440  # midnight closes the day
     if start_minute >= 60 or end_minute >= 60 or not 0 <= start < end <= 1440:
         raise ValueError(f"invalid slot: {text!r}")
     return start, end
