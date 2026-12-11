@@ -1,6 +1,6 @@
 import unittest
 
-from slots import merge, parse_slot
+from slots import longest, merge, parse_slot
 
 
 class ParseSlotTest(unittest.TestCase):
@@ -40,6 +40,21 @@ class MergeTest(unittest.TestCase):
     def test_rejects_empty_interval(self):
         with self.assertRaises(ValueError):
             merge([(2, 2)])
+
+
+class LongestTest(unittest.TestCase):
+    def test_empty(self):
+        self.assertEqual(longest([]), 0)
+
+    def test_picks_longest_block(self):
+        self.assertEqual(longest([(0, 10), (20, 50), (60, 65)]), 30)
+
+    def test_merges_overlapping_and_touching_intervals(self):
+        self.assertEqual(longest([(20, 30), (0, 10), (10, 15), (12, 20), (40, 60)]), 30)
+
+    def test_rejects_empty_interval(self):
+        with self.assertRaises(ValueError):
+            longest([(2, 2)])
 
 
 if __name__ == "__main__":
