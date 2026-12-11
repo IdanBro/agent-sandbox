@@ -32,5 +32,5 @@ def merge(intervals):
 
 def free_minutes(intervals):
     """Return the total minutes not covered between the first start and the last end."""
-    ordered = sorted(intervals)
-    return sum(b[0] - a[1] for a, b in zip(ordered, ordered[1:]))
+    merged = merge(intervals)
+    return sum(b[0] - a[1] for a, b in zip(merged, merged[1:]))
