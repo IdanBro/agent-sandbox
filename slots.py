@@ -28,3 +28,8 @@ def merge(intervals):
         else:
             merged.append((start, end))
     return merged
+
+
+def longest(intervals):
+    """Return the length in minutes of the longest merged block, or 0 if empty."""
+    return max((end - start for start, end in merge(intervals)), default=0)
